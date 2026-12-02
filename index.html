@@ -115,10 +115,9 @@
       border-radius: 50%;
       background: #fff;
       pointer-events: none;
-      mix-blend-mode: difference;      /* 밝은 배경 위에서는 색 반전 */
       opacity: 0;
-      transition: width .2s, height .2s, opacity .2s;
-    }
+      transition: opacity .2s;
+      }
     .cursor.big { width: 40px; height: 40px; }
     @media (hover: hover) and (pointer: fine) {
       *, *::before, *::after { cursor: none !important; }
@@ -162,8 +161,8 @@
       <a href="#work" data-page="work">WORK</a>
       <a href="#contact" data-page="contact">CONTACT</a>
     </nav>
-    <a href="#work" class="logo" aria-label="TY KIM">
-      <span>T</span><span>Y</span><span></span><span>K</span><span>I</span><span>M</span>
+    <a href="#work" class="logo" aria-label="ty Kim">
+      <span>t</span><span>y</span><span>K</span><span>i</span><span>m</span>
     </a>
   </header>
 
@@ -176,8 +175,9 @@
   <section class="page" id="page-about">
     <div class="about-wrap">
       <p class="lead">
-        안녕하세요, 김태윤입니다.<br>
-        홍익대학교 디자인학부에서 브랜드와 그래픽 디자인을 공부하고 있습니다.
+        산업디자이너 김태윤입니다.<br>
+        사용하는 사람의 손과 행동에서 출발해 제품과 경험을 디자인합니다.<br>
+        제품 디자인, 전시, 프로토타입 제작 등 협업 문의는 언제든 환영합니다.
       </p>
       <dl class="info-list">
         <dt>Name</dt>      <dd>김태윤 (Taeyoon Kim)</dd>
@@ -225,8 +225,6 @@
       { title: "MOODROP",  year: "2025", image: "images/work4.jpg" },
       { title: "EleVoke",       year: "2025", image: "images/work5.jpg" },
       { title: "CLACK",       year: "2025", image: "images/work6.jpg" },
-      { title: "Type Specimen",               year: "2023", image: "https://picsum.photos/seed/tykim07/1600/900" },
-      { title: "Exhibition Signage",          year: "2023", image: "https://picsum.photos/seed/tykim08/1600/900" },
     ];
 
     /* ── 작업 카드 만들기 ── */
@@ -269,9 +267,7 @@
         cursor.style.opacity = 1;
       });
       document.documentElement.addEventListener("mouseleave", () => cursor.style.opacity = 0);
-      document.addEventListener("mouseover", e => {
-        cursor.classList.toggle("big", !!e.target.closest("a, button, .work"));
-      });
+     
     }
   </script>
 
