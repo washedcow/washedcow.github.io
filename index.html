@@ -370,25 +370,26 @@
 
     /* ── 커스텀 커서 ── */
     .cursor {
-      position: fixed;
-      top: 0;
-      left: 0;
-      z-index: 9999;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--white);
-      color: #111111;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-      opacity: 0;
-      transition: width 0.25s var(--ease), height 0.25s var(--ease), opacity 0.2s ease, background 0.25s ease;
-    }
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #111111;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, width, height;
+  transition: width 0.22s ease, height 0.22s ease, opacity 0.2s ease, background 0.2s ease;
+}
 
     .cursor.is-link {
       width: 28px;
@@ -707,42 +708,22 @@
 
     /* ── 커스텀 커서 (마우스 쓰는 기기에서만) ── */
     const cursor = document.querySelector(".cursor");
-    if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
-      let targetX = 0, targetY = 0;
-      let currentX = 0, currentY = 0;
-      let visible = false;
+if (cursor) {
+  document.addEventListener("mousemove", e => {
+    const workCard = e.target.closest(".work");
+    const interactive = e.target.closest("a, button");
 
-      document.addEventListener("mousemove", e => {
-        targetX = e.clientX;
-        targetY = e.clientY;
-        if (!visible) {
-          currentX = targetX;
-          currentY = targetY;
-          visible = true;
-        }
-        cursor.style.opacity = 1;
+    cursor.classList.toggle("is-work", Boolean(workCard));
+    cursor.classList.toggle("is-link", !workCard && Boolean(interactive));
+    cursor.textContent = workCard ? "VIEW" : "";
+    cursor.style.opacity = "1";
+    cursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
+  });
 
-        const workCard = e.target.closest(".work");
-        const interactive = e.target.closest("a, button");
-
-        cursor.classList.toggle("is-work", Boolean(workCard));
-        cursor.classList.toggle("is-link", !workCard && Boolean(interactive));
-        cursor.textContent = workCard ? (workCard.dataset.link ? "OPEN" : "VIEW") : "";
-      });
-
-      document.documentElement.addEventListener("mouseleave", () => {
-        visible = false;
-        cursor.style.opacity = 0;
-      });
-
-      function animateCursor() {
-        currentX += (targetX - currentX) * 0.18;
-        currentY += (targetY - currentY) * 0.18;
-        cursor.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`;
-        requestAnimationFrame(animateCursor);
-      }
-      requestAnimationFrame(animateCursor);
-    }
+  document.addEventListener("mouseleave", () => {
+    cursor.style.opacity = "0";
+  });
+}
   </script>
 
 </body>
