@@ -39,14 +39,13 @@
       position: absolute;
       left: 50%; top: 50%;
       transform: translate(-50%, -50%);
-      width: 440px;
+      width: 300px;                     /* 440px → 300px: 전체 폭을 줄여 자간이 붙음 */
       display: flex;
-      justify-content: space-between;   /* 글자를 넓게 벌림 */
-      font-size: 52px;
+      justify-content: space-between;
+      font-size: 40px;                  /* 52px → 40px: 글자 크기 축소 */
       font-weight: 800;
       line-height: 1;
     }
-
     /* ── 페이지 전환 ── */
     .page { display: none; padding: 0 var(--side) 140px; }
     .page.active { display: block; }
@@ -143,7 +142,7 @@
         gap: 24px;
         padding-top: 30px; padding-bottom: 30px;
       }
-      .logo { position: static; transform: none; width: 240px; font-size: 34px; }
+      .logo { position: static; transform: none; width: 180px; font-size: 28px; }
       .nav { font-size: 15px; }
       .grid { grid-template-columns: 1fr; }
       .about-wrap .lead { font-size: 21px; }
