@@ -39,13 +39,14 @@
       position: absolute;
       left: 50%; top: 50%;
       transform: translate(-50%, -50%);
-      width: 300px;                     /* 440px → 300px: 전체 폭을 줄여 자간이 붙음 */
+      width: 300px;                     /* 전체 폭을 줄이면 자간이 붙음 */
       display: flex;
       justify-content: space-between;
-      font-size: 40px;                  /* 52px → 40px: 글자 크기 축소 */
+      font-size: 40px;                  /* 글자 크기 */
       font-weight: 800;
       line-height: 1;
     }
+
     /* ── 페이지 전환 ── */
     .page { display: none; padding: 0 var(--side) 140px; }
     .page.active { display: block; }
@@ -116,8 +117,7 @@
       pointer-events: none;
       opacity: 0;
       transition: opacity .2s;
-   }
-    
+    }
     @media (hover: hover) and (pointer: fine) {
       *, *::before, *::after { cursor: none !important; }
     }
@@ -133,17 +133,42 @@
       .work .year { font-size: 13px; }
     }
 
+    /* ── 햄버거 버튼 (기본은 숨김) ── */
+    .menu-btn { display: none; }
+
+    /* ── 폭이 좁아지면 햄버거로 전환 ── */
+    @media (max-width: 1000px) {
+      .menu-btn {
+        position: relative; z-index: 102;
+        display: flex; flex-direction: column; justify-content: center;
+        gap: 6px;
+        width: 32px; height: 32px;
+        background: none; border: none; color: #fff;
+      }
+      .menu-btn span {
+        display: block; height: 2px; background: currentColor;
+        transition: transform .3s, opacity .3s;
+      }
+      .menu-btn.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+      .menu-btn.open span:nth-child(2) { opacity: 0; }
+      .menu-btn.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+      .nav {
+        position: fixed; inset: 0; z-index: 101;
+        flex-direction: column; align-items: center; justify-content: center;
+        gap: 36px; font-size: 28px;
+        background: rgba(17, 17, 17, .97);
+        opacity: 0; visibility: hidden;
+        transition: opacity .3s, visibility .3s;
+      }
+      .nav.open { opacity: 1; visibility: visible; }
+    }
+
     /* ── 모바일 ── */
     @media (max-width: 700px) {
       :root { --side: 18px; }
-      .header {
-        height: auto;
-        flex-direction: column-reverse;
-        gap: 24px;
-        padding-top: 30px; padding-bottom: 30px;
-      }
-      .logo { position: static; transform: none; width: 180px; font-size: 28px; }
-      .nav { font-size: 15px; }
+      .header { height: 90px; }
+      .logo { width: 180px; font-size: 28px; }
       .grid { grid-template-columns: 1fr; }
       .about-wrap .lead { font-size: 21px; }
       .info-list { grid-template-columns: 100px 1fr; font-size: 15px; }
@@ -155,7 +180,10 @@
 
   <!-- 헤더 -->
   <header class="header">
-    <nav class="nav">
+    <button class="menu-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="nav">
       <a href="#about" data-page="about">ABOUT</a>
       <a href="#work" data-page="work">WORK</a>
       <a href="#contact" data-page="contact">CONTACT</a>
@@ -180,7 +208,7 @@
       </p>
       <dl class="info-list">
         <dt>Name</dt>      <dd>김태윤 (Taeyoon Kim)</dd>
-        <dt>Education</dt> <dd>홍익대학교 디자인학부</dd>
+        <dt>Education</dt> <dd>홍익대학교 디자인학부 산업디자인 전공</dd>
         <dt>Email</dt>     <dd><a href="mailto:washedcow@gmail.com">washedcow@gmail.com</a></dd>
       </dl>
     </div>
@@ -218,12 +246,12 @@
        - link  : (선택) 클릭 시 이동할 주소. 없으면 지워도 됨
        ========================================================= */
     const works = [
-      { title: "FLOW-IN", year: "2025", image: "images/work1.jpg" },
-      { title: "RANK/FILE",    year: "2026", image: "images/work2.jpg" },
-      { title: "KLAD",     year: "2025", image: "images/work3.jpg" },
-      { title: "MOODROP",  year: "2025", image: "images/work4.jpg" },
-      { title: "EleVoke",       year: "2025", image: "images/work5.jpg" },
-      { title: "CLACK",       year: "2025", image: "images/work6.jpg" },
+      { title: "FLOW-IN",   year: "2025", image: "images/work1.jpg" },
+      { title: "RANK/FILE", year: "2026", image: "images/work2.jpg" },
+      { title: "KLAD",      year: "2025", image: "images/work3.jpg" },
+      { title: "MOODROP",   year: "2025", image: "images/work4.jpg" },
+      { title: "EleVoke",   year: "2025", image: "images/work5.jpg" },
+      { title: "CLACK",     year: "2025", image: "images/work6.jpg" },
     ];
 
     /* ── 작업 카드 만들기 ── */
@@ -254,6 +282,21 @@
     window.addEventListener("hashchange", () => show(location.hash.slice(1)));
     show(location.hash.slice(1));
 
+    /* ── 햄버거 메뉴 ── */
+    const menuBtn = document.querySelector(".menu-btn");
+    const nav = document.getElementById("nav");
+
+    function setMenu(open) {
+      nav.classList.toggle("open", open);
+      menuBtn.classList.toggle("open", open);
+      menuBtn.setAttribute("aria-expanded", open);
+      document.body.style.overflow = open ? "hidden" : "";
+    }
+    menuBtn.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+    nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+    document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+    window.addEventListener("resize", () => { if (innerWidth > 1000) setMenu(false); });
+
     /* ── 맨 위로 버튼 ── */
     document.querySelector(".to-top").addEventListener("click", () =>
       window.scrollTo({ top: 0, behavior: "smooth" }));
@@ -266,7 +309,6 @@
         cursor.style.opacity = 1;
       });
       document.documentElement.addEventListener("mouseleave", () => cursor.style.opacity = 0);
-     
     }
   </script>
 
